@@ -1,0 +1,119 @@
+/* src/CSS/GraphPage.css */
+
+:root {
+    --bg-dashboard: rgba(59, 130, 246, 0.15);
+    --bg-card: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --accent-blue: #3b82f6;
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius-xl: 20px;
+}
+
+/* [!!] 核心修改：重命名为 graph-screen-container，并强制全屏定位 */
+.graph-screen-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-dashboard);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    z-index: 1;
+
+    /* 允许内部滚动 */
+    overflow-y: auto;
+
+    /* 内边距 */
+    padding: 3rem 4rem;
+    box-sizing: border-box;
+}
+
+/* 确保内容区域居中显示（可选，看起来更高级） */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 强制两列 */
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+    width: 100%;
+    max-width: 1400px; /* 限制最大宽度，防止超宽屏拉太长 */
+    margin: 0 auto; /* 居中 */
+}
+
+.chart-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    height: 500px;
+}
+
+.chart-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f3f4f6;
+    flex-shrink: 0;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.card-header h3::before {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 10px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.chart-content {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+}
+
+/* 响应式：小屏幕变单列 */
+@media (max-width: 1000px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    .chart-card {
+        height: 450px;
+    }
+    .graph-screen-container {
+        padding: 1.5rem;
+    }
+}
+
+.loading-container, .error-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+.error-container { color: #ef4444; }

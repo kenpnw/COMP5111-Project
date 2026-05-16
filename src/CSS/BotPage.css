@@ -1,0 +1,262 @@
+/* src/CSS/BotPage.css */
+
+:root {
+    --bg-bot: #131314;
+    --bg-input: #1e1f20;
+    --text-primary: #e3e3e3; /* 浅灰白 */
+    --text-secondary: #a8a8a8; /* 中灰 */
+
+    /* 气泡颜色 */
+    --bubble-user: #2b569a;  /* 用户气泡深蓝色 */
+    --bubble-bot: #2a2b2e;   /* AI 气泡深灰色 */
+}
+
+.bot-page-container {
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-bot);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', system-ui, sans-serif;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+/* 顶部 */
+.bot-header {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: rgba(19, 19, 20, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 20;
+    flex-shrink: 0;
+}
+
+/* [!!] 修复滚动区域 */
+.chat-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 1rem 180px 1rem;
+    scroll-behavior: smooth;
+}
+
+/* 欢迎界面 */
+.welcome-screen {
+    margin-top: 15vh;
+    text-align: left;
+    width: 100%;
+    max-width: 700px;
+    padding: 0 1rem;
+}
+.gradient-text {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #4285f4, #9b72cb, #d96570);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+.sub-text {
+    font-size: 1.8rem;
+    color: #5f6368;
+}
+
+/* --- 消息列表容器 --- */
+.messages-list {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* --- 消息行 (通用) --- */
+.message-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    width: 100%;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 机器人 (左侧) */
+.message-row.bot {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding-right: 2rem;
+}
+
+.message-row.bot .message-content {
+    background-color: var(--bubble-bot);
+    /* [!!] 强制文字颜色为浅色，防止黑字看不清 */
+    color: #e3e3e3;
+    border-top-left-radius: 4px;
+}
+
+/* 用户 (右侧) */
+.message-row.user {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    padding-left: 2rem;
+}
+
+.message-row.user .message-content {
+    background-color: var(--bubble-user);
+    color: #ffffff;
+    border-top-right-radius: 4px;
+}
+
+/* 头像 */
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 6px;
+}
+.message-row.user .message-avatar { background: #444; }
+.message-row.bot .message-avatar { background: linear-gradient(135deg, #4285f4, #d96570); color: white; }
+
+/* [!!] 内容区域 */
+.message-content {
+    max-width: 100%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* [!!] Markdown 样式修复：强制所有子元素颜色为浅色 */
+.message-content * {
+    color: inherit; /* 继承父级的浅色设置 */
+}
+
+.message-content p { margin: 0 0 0.5rem 0; }
+.message-content p:last-child { margin-bottom: 0; }
+
+/* 列表样式 */
+.message-content ul, .message-content ol { margin: 0.5rem 0; padding-left: 1.2rem; }
+.message-content li { margin-bottom: 0.25rem; }
+
+/* 加粗样式 */
+.message-content strong {
+    color: #fff; /* 纯白加粗 */
+    font-weight: 700;
+}
+
+/* 代码块样式 (防止代码背景太亮看不清字) */
+.message-content code {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: #ff9e64; /* 代码用橙色高亮 */
+}
+
+/* --- 输入框区域 --- */
+.input-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to bottom, transparent, var(--bg-bot) 20%);
+    padding: 0 0 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.input-wrapper {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 680px;
+    background-color: var(--bg-input);
+    border-radius: 30px;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: all 0.2s;
+    border: 1px solid #333;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.input-wrapper:focus-within {
+    background-color: #2a2b2e;
+    border-color: #555;
+    transform: translateY(-2px);
+}
+
+.chat-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    min-height: 24px;
+}
+
+.send-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+}
+
+.send-btn.active {
+    color: white;
+    background-color: #2b569a;
+}
+.send-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.disclaimer {
+    margin-top: 0.8rem;
+    font-size: 0.7rem;
+    color: #555;
+    pointer-events: auto;
+}
+
+/* 动画 */
+.spin { animation: rotate 2s linear infinite; }
+@keyframes rotate { 100% { transform: rotate(360deg); } }
+
+.loading-pulse { opacity: 0.7; animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+/* 滚动条美化 */
+.chat-scroll-area::-webkit-scrollbar { width: 6px; }
+.chat-scroll-area::-webkit-scrollbar-track { background: transparent; }
+.chat-scroll-area::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
